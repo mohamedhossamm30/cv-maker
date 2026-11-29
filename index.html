@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صانع سيرة ذاتية مجاني بالعربي والإنجليزي | حمّل CV بصيغة PDF</title>
+<meta name="description" content="اعمل سيرتك الذاتية (CV) مجانًا بالعربي أو الإنجليزي في دقيقتين وحمّلها PDF بشكل احترافي. من غير تسجيل.">
+<meta name="keywords" content="سيرة ذاتية, صانع سيرة ذاتية, CV maker, نموذج CV عربي, free CV builder Arabic">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Cairo,Arial,sans-serif;background:#f1f3f6;color:#1d2433}
+header{background:#143d59;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header h1{font-size:20px;margin:0}
+header button{background:#fff;color:#143d59;border:0;border-radius:6px;padding:6px 14px;font-family:inherit;cursor:pointer;font-weight:700}
+.wrap{display:flex;gap:20px;padding:20px;max-width:1300px;margin:auto;flex-wrap:wrap}
+#form{flex:1 1 380px;background:#fff;border-radius:10px;padding:18px}
+#form h2{font-size:16px;margin:18px 0 8px;color:#143d59;border-bottom:2px solid #e3e8ee;padding-bottom:4px}
+label{display:block;font-size:13px;margin:8px 0 2px;color:#555}
+input,textarea,select{width:100%;padding:8px;border:1px solid #cfd6df;border-radius:6px;font-family:inherit;font-size:14px}
+textarea{min-height:70px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.item{border:1px dashed #c3ccd8;border-radius:8px;padding:8px;margin:8px 0;position:relative}
+.rm{position:absolute;top:4px;inset-inline-end:6px;background:none;border:0;color:#c0392b;cursor:pointer;font-size:18px}
+.add{background:#e8f1f8;color:#143d59;border:0;border-radius:6px;padding:6px 12px;cursor:pointer;font-family:inherit;margin-top:4px}
+.dl{width:100%;background:#1e8e5a;color:#fff;border:0;border-radius:8px;padding:12px;font-size:16px;font-family:inherit;font-weight:700;cursor:pointer;margin-top:16px}
+.pro{margin-top:10px;font-size:13px;background:#fff8e1;border:1px solid #f0d98a;border-radius:8px;padding:8px}
+#side{flex:1 1 520px}
+.tabs{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.tabs button{border:1px solid #cfd6df;background:#fff;border-radius:6px;padding:6px 12px;cursor:pointer;font-family:inherit}
+.tabs button.on{background:#143d59;color:#fff}
+.tabs button:disabled{opacity:.55;cursor:not-allowed}
+#cv{background:#fff;width:210mm;min-height:297mm;margin:0 auto;box-shadow:0 2px 12px #0002;padding:16mm;font-size:12.5px;line-height:1.55;transform-origin:top center}
+#cv h1{margin:0;font-size:28px}
+#cv .t{font-size:15px;margin:2px 0 8px}
+#cv .c{font-size:12px;color:#444;margin-bottom:10px}
+#cv h3{margin:14px 0 4px;font-size:14px;text-transform:uppercase;letter-spacing:.5px;border-bottom:1.5px solid var(--ac);padding-bottom:2px;color:var(--ac)}
+#cv .e{margin:6px 0}
+#cv .e b{display:block}
+#cv .d{color:#666;font-size:11.5px}
+#cv p{margin:2px 0;white-space:pre-wrap}
+#cv .chips span{display:inline-block;background:var(--bg);border-radius:4px;padding:1px 8px;margin:2px;font-size:12px}
+#cv.classic{--ac:#222;--bg:#eee}
+#cv.modern{--ac:#143d59;--bg:#e1eef7}
+#cv.modern .top{background:#143d59;color:#fff;margin:-16mm -16mm 8px;padding:14mm 16mm 8mm}
+#cv.modern .top .c{color:#d6e6f2}
+.foot{text-align:center;font-size:12px;color:#666;padding:20px}
+@media(max-width:900px){#cv{transform:scale(.55);margin-bottom:-120mm}}
+@media print{
+ body{background:#fff}header,#form,.tabs,.foot{display:none}
+ .wrap{padding:0;display:block}#side{display:block}
+ #cv{box-shadow:none;transform:none!important;margin:0!important;width:auto}
+ @page{size:A4;margin:0}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header><h1 id="ttl"></h1><button id="lang"></button></header>
+<div class="wrap">
+<div id="form">
+ <label id="l_cvlang"></label>
+ <select id="cvlang"><option value="ar">العربية</option><option value="en">English</option></select>
+ <h2 id="h_basic"></h2>
+ <div class="row"><div><label id="l_name"></label><input id="name"></div><div><label id="l_title"></label><input id="title"></div></div>
+ <div class="row"><div><label id="l_phone"></label><input id="phone"></div><div><label id="l_email"></label><input id="email"></div></div>
+ <label id="l_loc"></label><input id="loc">
+ <label id="l_sum"></label><textarea id="sum"></textarea>
+ <h2 id="h_exp"></h2><div id="exp"></div><button class="add" id="addexp"></button>
+ <h2 id="h_edu"></h2><div id="edu"></div><button class="add" id="addedu"></button>
+ <h2 id="h_skills"></h2><label id="l_skills"></label><input id="skills">
+ <h2 id="h_langs"></h2><label id="l_langs"></label><input id="langs">
+ <button class="dl" id="dl"></button>
+ <div class="pro" id="pro"></div>
+</div>
+<div id="side">
+ <div class="tabs"><button data-t="modern" class="on" id="t1"></button><button data-t="classic" id="t2"></button><button disabled id="t3"></button></div>
+ <div id="cv" class="modern"></div>
+</div>
+</div>
+<div class="foot" id="foot"></div>
+<script>
+const UI={
+ar:{ttl:"صانع السيرة الذاتية المجاني",lang:"English",cvlang:"لغة السيرة الذاتية",basic:"البيانات الأساسية",name:"الاسم الكامل",title:"المسمى الوظيفي",phone:"رقم الهاتف",email:"البريد الإلكتروني",loc:"المدينة / البلد",sum:"نبذة عنك",exp:"الخبرات",edu:"التعليم",skills:"المهارات",skillsH:"افصل بينها بفاصلة",langs:"اللغات",langsH:"مثال: العربية (الأم)، English (جيد)",addexp:"+ إضافة خبرة",addedu:"+ إضافة مؤهل",dl:"تحميل PDF",pro:"اختر «حفظ كـ PDF» من نافذة الطباعة. قريبًا: قوالب إضافية بدون علامة مائية (النسخة المميزة).",t1:"عصري",t2:"كلاسيكي",t3:"قوالب مميزة (قريبًا)",foot:"بياناتك تفضل على جهازك ولا تُرفع لأي سيرفر.",role:"المسمى",co:"الشركة",from:"من",to:"إلى",desc:"الوصف",deg:"الشهادة / التخصص",sch:"الجامعة / المدرسة",yr:"السنة"},
+en:{ttl:"Free CV Maker",lang:"العربية",cvlang:"CV language",basic:"Basic info",name:"Full name",title:"Job title",phone:"Phone",email:"Email",loc:"City / Country",sum:"Summary",exp:"Experience",edu:"Education",skills:"Skills",skillsH:"Separate with commas",langs:"Languages",langsH:"e.g. Arabic (native), English (good)",addexp:"+ Add job",addedu:"+ Add education",dl:"Download PDF",pro:"Choose \"Save as PDF\" in the print window. Coming soon: more templates (Premium).",t1:"Modern",t2:"Classic",t3:"Premium templates (soon)",foot:"Your data stays on your device and is never uploaded.",role:"Job title",co:"Company",from:"From",to:"To",desc:"Description",deg:"Degree / Major",sch:"University / School",yr:"Year"}};
+const CVT={ar:{sum:"نبذة",exp:"الخبرات",edu:"التعليم",skills:"المهارات",langs:"اللغات"},en:{sum:"Summary",exp:"Experience",edu:"Education",skills:"Skills",langs:"Languages"}};
+const $=id=>document.getElementById(id);
+const S=JSON.parse(localStorage.getItem("cv")||"null")||{ui:(navigator.language||"").startsWith("ar")?"ar":"en",cvlang:"ar",tpl:"modern",f:{},exp:[{}],edu:[{}]};
+const F=["name","title","phone","email","loc","sum","skills","langs"];
+const save=()=>localStorage.setItem("cv",JSON.stringify(S));
+const esc=s=>(s||"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function items(box,arr,fields){const u=UI[S.ui];$(box).innerHTML="";arr.forEach((o,i)=>{const d=document.createElement("div");d.className="item";
+ d.innerHTML='<button class="rm">×</button>'+fields.map(([k,l,ta])=>`<label>${u[l]}</label>${ta?"<textarea":"<input"} data-k="${k}">${ta?"</textarea>":""}`).join("");
+ d.querySelectorAll("[data-k]").forEach(e=>{e.value=o[e.dataset.k]||"";e.oninput=()=>{o[e.dataset.k]=e.value;save();render()}});
+ d.querySelector(".rm").onclick=()=>{arr.splice(i,1);save();items(box,arr,fields);render()};$(box).appendChild(d)})}
+const EF=[["role","role"],["co","co"],["from","from"],["to","to"],["desc","desc",1]],DF=[["deg","deg"],["sch","sch"],["yr","yr"]];
+function ui(){const u=UI[S.ui];document.documentElement.lang=S.ui;document.documentElement.dir=S.ui=="ar"?"rtl":"ltr";document.title=S.ui=="ar"?"صانع سيرة ذاتية مجاني بالعربي والإنجليزي | حمّل CV بصيغة PDF":"Free CV Maker (Arabic & English) | Download PDF";
+ $("ttl").textContent=u.ttl;$("lang").textContent=u.lang;
+ [["l_cvlang","cvlang"],["h_basic","basic"],["l_name","name"],["l_title","title"],["l_phone","phone"],["l_email","email"],["l_loc","loc"],["l_sum","sum"],["h_exp","exp"],["h_edu","edu"],["h_skills","skills"],["l_skills","skillsH"],["h_langs","langs"],["l_langs","langsH"],["addexp","addexp"],["addedu","addedu"],["dl","dl"],["pro","pro"],["t1","t1"],["t2","t2"],["t3","t3"],["foot","foot"]].forEach(([i,k])=>$(i).textContent=u[k]);
+ items("exp",S.exp,EF);items("edu",S.edu,DF);render()}
+function render(){const f=S.f,L=CVT[S.cvlang];const cv=$("cv");cv.className=S.tpl;cv.dir=S.cvlang=="ar"?"rtl":"ltr";
+ const contact=[f.phone,f.email,f.loc].filter(Boolean).map(esc).join(" &nbsp;•&nbsp; ");
+ let h=`<div class="top"><h1>${esc(f.name)||(S.cvlang=="ar"?"اسمك هنا":"Your Name")}</h1><div class="t">${esc(f.title)}</div><div class="c">${contact}</div></div>`;
+ if(f.sum)h+=`<h3>${L.sum}</h3><p>${esc(f.sum)}</p>`;
+ const ex=S.exp.filter(e=>e.role||e.co);if(ex.length)h+=`<h3>${L.exp}</h3>`+ex.map(e=>`<div class="e"><b>${esc(e.role)}${e.co?" - "+esc(e.co):""}</b><div class="d">${esc(e.from)}${e.to?" – "+esc(e.to):""}</div><p>${esc(e.desc)}</p></div>`).join("");
+ const ed=S.edu.filter(e=>e.deg||e.sch);if(ed.length)h+=`<h3>${L.edu}</h3>`+ed.map(e=>`<div class="e"><b>${esc(e.deg)}</b><div class="d">${esc(e.sch)} ${esc(e.yr)}</div></div>`).join("");
+ const chips=s=>(s||"").split(/[,،]/).map(x=>x.trim()).filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("");
+ if(f.skills)h+=`<h3>${L.skills}</h3><div class="chips">${chips(f.skills)}</div>`;
+ if(f.langs)h+=`<h3>${L.langs}</h3><div class="chips">${chips(f.langs)}</div>`;
+ cv.innerHTML=h}
+F.forEach(k=>{$(k).value=S.f[k]||"";$(k).oninput=()=>{S.f[k]=$(k).value;save();render()}});
+$("cvlang").value=S.cvlang;$("cvlang").onchange=()=>{S.cvlang=$("cvlang").value;save();render()};
+$("lang").onclick=()=>{S.ui=S.ui=="ar"?"en":"ar";save();ui()};
+$("addexp").onclick=()=>{S.exp.push({});save();items("exp",S.exp,EF)};
+$("addedu").onclick=()=>{S.edu.push({});save();items("edu",S.edu,DF)};
+document.querySelectorAll(".tabs [data-t]").forEach(b=>b.onclick=()=>{S.tpl=b.dataset.t;document.querySelectorAll(".tabs [data-t]").forEach(x=>x.classList.toggle("on",x==b));save();render()});
+$("dl").onclick=()=>{document.title=(S.f.name||"CV")+" - CV";window.print()};
+ui();
+</script>
+</body>
+</html>
